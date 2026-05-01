@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalalu Gallery</title>
+  <style>
+    body { margin:0; font-family:Segoe UI,sans-serif; background:#0f0f0f; color:#fff; }
+    header { text-align:center; padding:20px; font-size:26px; }
+
+    .controls { text-align:center; margin:10px; }
+    .controls button {
+      padding:10px 15px; border:none; border-radius:6px;
+      background:#00ffcc; cursor:pointer; font-weight:bold;
+    }
+
+    .gallery {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:15px; padding:20px;
+    }
+
+    .card { position:relative; }
+    .card img { width:100%; height:200px; object-fit:cover; border-radius:10px; }
+
+    .select-box {
+      position:absolute; top:10px; left:10px;
+      transform:scale(1.5);
+    }
+  </style>
+</head>
+<body>
+
+<header>Kalalu Gallery</header>
+
+<div class="controls">
+  <button onclick="downloadSelected()">Download Selected</button>
+</div>
+
+<div class="gallery">
+
+  <div class="card">
+    <input type="checkbox" class="select-box" value="https://picsum.photos/1920/1080?1">
+    <img src="https://picsum.photos/500/300?1">
+  </div>
+
+  <div class="card">
+    <input type="checkbox" class="select-box" value="https://picsum.photos/1920/1080?2">
+    <img src="https://picsum.photos/500/300?2">
+  </div>
+
+  <div class="card">
+    <input type="checkbox" class="select-box" value="https://picsum.photos/1920/1080?3">
+    <img src="https://picsum.photos/500/300?3">
+  </div>
+
+</div>
+
+<script>
+function downloadSelected() {
+  const selected = document.querySelectorAll('.select-box:checked');
+
+  if(selected.length === 0){
+    alert('Select at least one image');
+    return;
+  }
+
+  selected.forEach((checkbox, index) => {
+    setTimeout(() => {
+      const link = document.createElement('a');
+      link.href = checkbox.value;
+      link.download = 'image_' + (index+1) + '.jpg';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }, index * 500); // delay helps mobile browsers
+  });
+}
+</script>
+
+</body>
+</html>
